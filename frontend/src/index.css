@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/*
+ * STRICT 4-COLOR SYSTEM — 60 / 20 / 10 / 10 RULE
+ * Completely original platform identity (no burgundy, gold, ivory, blue, or purple):
+ *   60% Stone White   (#F5F6F4) — bright, airy workspace canvas (+ #FFFFFF raised surfaces)
+ *   20% Forest Pine   (#12352C) — trustworthy structural anchor, primary CTAs, active tabs
+ *   10% Graphite      (#1E2220) — high-legibility body ink, monospace logs, crisp lines
+ *   10% Burnt Copper  (#B84E27) — warm interactive accents, sliders, alerts, highlights
+ */
+
+@theme {
+  --color-stone: #f5f6f4;
+  --color-surface: #ffffff;
+  --color-pine: #12352c;
+  --color-pine-deep: #0b241d;
+  --color-graphite: #1e2220;
+  --color-copper: #b84e27;
+  --color-copper-deep: #973d1d;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --stone: #f5f6f4;
+  --surface: #ffffff;
+  --pine: #12352c;
+  --pine-deep: #0b241d;
+  --graphite: #1e2220;
+  --copper: #b84e27;
+  --copper-deep: #973d1d;
+
+  /* Strict tonal opacity steps derived solely from the 4 base colors */
+  --pine-wash: rgba(18, 53, 44, 0.06);
+  --pine-wash-md: rgba(18, 53, 44, 0.11);
+  --pine-border: rgba(18, 53, 44, 0.16);
+  --copper-wash: rgba(184, 78, 39, 0.09);
+  --copper-wash-md: rgba(184, 78, 39, 0.16);
+  --copper-border: rgba(184, 78, 39, 0.35);
+  --graphite-line: rgba(30, 34, 32, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--stone);
+  color: var(--graphite);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--stone);
+  color: var(--graphite);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--pine);
+  color: var(--stone);
+}
+
+/* Modern architectural bento card */
+.bento-card {
+  background-color: var(--surface);
+  border: 1px solid var(--graphite-line);
+  border-radius: 14px;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.bento-card-hover:hover {
+  border-color: rgba(18, 53, 44, 0.32);
+  box-shadow: 0 10px 28px rgba(18, 53, 44, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Recessed stone tray inside bento cards */
+.stone-tray {
+  background-color: var(--stone);
+  border: 1px solid var(--graphite-line);
+  border-radius: 10px;
+}
+
+/* Subtle dot canvas for interactive SVG diagrams */
+.dot-canvas {
+  background-color: var(--stone);
+  background-image: radial-gradient(rgba(18, 53, 44, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Tabular figures for metrics, latencies, bytes, financials */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp burnt-copper interactive range slider */
+input[type="range"].tg-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(18, 53, 44, 0.14);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].tg-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--copper);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1.5px var(--copper), 0 2px 6px rgba(30, 34, 32, 0.18);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+input[type="range"].tg-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: var(--copper-deep);
+}
+
+input[type="range"].tg-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--copper);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1.5px var(--copper);
+  cursor: pointer;
+}
+
+input[type="range"].tg-slider:focus-visible {
+  box-shadow: 0 0 0 3px var(--copper-wash-md);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: viewEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes alertBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-alert-pulse {
+  animation: alertBlink 1.6s ease-in-out infinite;
+}
+
+/* Scrollbar styling in strict palette */
+.tg-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.tg-scroll::-webkit-scrollbar-track {
+  background: rgba(18, 53, 44, 0.05);
+}
+.tg-scroll::-webkit-scrollbar-thumb {
+  background: rgba(18, 53, 44, 0.28);
+  border-radius: 999px;
+}
+.tg-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--pine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-reveal,
+  .animate-alert-pulse {
+    animation: none;
+  }
+}
