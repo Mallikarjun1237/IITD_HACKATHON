@@ -1,7 +1,7 @@
 # TrustGraph — Interactive Post-Quantum Assurance Workbench
 
 Built for the **IIT Delhi Hackathon • Cybersecurity Track**  
-Team: **Mallikarjun S P** (Team Lead) · M S Ramaiah Institute of Technology, Bengaluru
+Team: **Mallikarjun S P** & **Shubhashree Deshak**
 
 > *"Verifying the cryptography India's financial institutions buy, before the quantum deadline."*
 

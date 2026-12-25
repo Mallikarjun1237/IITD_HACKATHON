@@ -51,8 +51,7 @@ export function ViewFooterNav({ currentView, onSelectView }: ViewFooterNavProps)
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-graphite/55 pb-2">
         <span>
           <strong className="text-pine font-semibold">TrustGraph</strong> ·
-          Mallikarjun S P (Team Lead), M S Ramaiah Institute of Technology,
-          Bengaluru
+          Mallikarjun S P &amp; Shubhashree Deshak
         </span>
         <span className="font-mono text-[10.5px]">
           Standards: NIST FIPS 203/204/205 · CycloneDX v1.6 · RBI Q-SAFE (Dec 2026)
